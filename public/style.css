@@ -26,3 +26,23 @@ main{padding-top:32px!important}.hero{position:relative;isolation:isolate;grid-t
 
 /* Release animated transform after entry so hover and tap effects remain responsive. */
 .profile{animation-fill-mode:backwards}.view:not([hidden]){animation-fill-mode:backwards}.admin-card{animation-fill-mode:backwards}
+
+/* Portrait-first directory: make faces the dominant visual element. */
+.profile-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:20px}
+.portrait-card{padding:0;min-height:0;border-radius:22px;overflow:hidden}.portrait-card:before{display:none}
+.portrait-card .avatar{position:relative;display:grid;place-items:center;width:100%;height:auto;aspect-ratio:4/5;border:0;border-radius:0;overflow:hidden;padding:0;background:var(--soft);font-size:3.5rem;flex-shrink:0}
+.portrait-card .student-photo{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.portrait-card .avatar:focus-visible{outline-offset:-5px}
+.portrait-card .student-photo,.review-photo .student-photo{transition:transform .4s var(--ease)}
+.portrait-card:hover .student-photo{transform:scale(1.035)}
+.portrait-zoom{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:1.2rem;font-weight:600;color:#fff;background:#10241dc9;border:1px solid #ffffff66;backdrop-filter:blur(8px)}
+.portrait-card-body{display:flex;flex:1;flex-direction:column;padding:19px;min-width:0}
+.portrait-card .profile-top{margin:0 0 12px}.portrait-card h3{font-size:1.22rem;line-height:1.25}.portrait-card .verified{font-size:.75rem}
+.portrait-card .profile-details{margin-bottom:3px}.portrait-card .socials{margin-top:auto}
+.skeleton-card{height:auto;padding:0 0 22px;min-height:0}.skeleton-avatar{width:100%;height:auto;aspect-ratio:4/5;border-radius:20px 20px 0 0;margin-bottom:18px}.skeleton-line{margin:12px 18px;width:calc(84% - 36px)}.skeleton-line.short{width:45%}
+.review-photo{position:relative;width:min(100%,220px);height:auto;aspect-ratio:4/5;padding:0;margin-bottom:16px}.review-photo .student-photo{object-fit:cover;object-position:50% 30%}
+#photo-preview{width:min(100%,220px);height:auto;aspect-ratio:4/5;object-fit:contain;background:var(--soft)}
+.portrait-dialog{width:min(92vw,650px);max-height:92vh;padding:16px;border-radius:20px;border:1px solid var(--border);background:var(--surface);color:var(--ink);box-shadow:0 25px 100px #0005;overflow:auto;animation:enter .25s var(--ease) backwards}
+.portrait-dialog::backdrop{background:#07130ed9;backdrop-filter:blur(5px)}.portrait-dialog-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.portrait-dialog-bar h3{overflow-wrap:anywhere}.portrait-dialog-bar button{flex-shrink:0}.portrait-full{display:block;width:100%;max-height:72vh;object-fit:contain;border-radius:12px;background:var(--soft)}
+@media(max-width:760px){.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.portrait-card-body{padding:13px}.portrait-card h3{font-size:1rem}.portrait-card .verified{font-size:.67rem}.portrait-card .detail-chip{font-size:.65rem;padding:4px 6px}.portrait-card .socials{gap:5px}.portrait-card .socials a{font-size:.68rem;padding:5px 6px}.portrait-zoom{width:30px;height:30px;right:8px;bottom:8px}.portrait-dialog{padding:12px}}
+@media(max-width:380px){.profile-grid{grid-template-columns:1fr}}
